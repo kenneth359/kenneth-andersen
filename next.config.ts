@@ -12,6 +12,24 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      // Revalor concept prototype: static single-file page in public/revalor
+      { source: "/revalor", destination: "/revalor/index.html" },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/revalor/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/revalor",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
